@@ -65,8 +65,8 @@ def page(titre, desc, corps, base="", script=""):
     <div class="bottom"><span>© <span id="year">2026</span> arnoe</span><span>Visuels de présentation, non contractuels.</span></div>
   </div>
 </footer>
-<script src="{a}assets/js/main.js?v=7"></script>
-<script src="{a}assets/js/cadran.js?v=7"></script>
+<script src="{a}assets/js/main.js?v=8"></script>
+<script src="{a}assets/js/cadran.js?v=8"></script>
 {script}</body>
 </html>
 """
@@ -80,9 +80,9 @@ def page(titre, desc, corps, base="", script=""):
 <meta name="theme-color" content="#12315F">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="{a}assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{a}assets/css/tokens.css?v=7">
-<link rel="stylesheet" href="{a}assets/css/style.css?v=7">
-<link rel="stylesheet" href="{a}assets/css/catalogue.css?v=7">
+<link rel="stylesheet" href="{a}assets/css/tokens.css?v=8">
+<link rel="stylesheet" href="{a}assets/css/style.css?v=8">
+<link rel="stylesheet" href="{a}assets/css/catalogue.css?v=8">
 </head>
 """ + typo(h)
 
@@ -219,7 +219,7 @@ def fiche(m):
 {autres}
     </div>
   </div>
-</section>""", a, f'<script src="{a}assets/js/tour.js?v=7"></script>\n')
+</section>""", a, f'<script src="{a}assets/js/tour.js?v=8"></script>\n')
 
 
 def ecrire(chemin, contenu):

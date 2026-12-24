@@ -1,4 +1,5 @@
-/* ARNOE — cadran vivant : dessiné en SVG, 1 unité = 0,1 mm, à l'heure de l'appareil */
+/* ARNOE — cadran vivant : cadran dessiné en SVG (1 unité = 0,1 mm), à l'heure de l'appareil,
+   sous un boîtier et un bracelet détourés d'une image de la gamme (assets/img/boitier*.webp) */
 (function () {
   "use strict";
   var NS = "http://www.w3.org/2000/svg", B = "#12315F", N = "#23262D", FUSEAU = "America/New_York";
@@ -19,16 +20,12 @@
   function vingtQuatre(r, gmt) { return gradue(r, 24, 6) + [["24", 0], ["6", 90], ["12", 180], ["18", 270]].map(function (v) { var p = pt(v[1], r - 14); return texte(p[0], p[1], v[0], 11, 0, N); }).join("") + (gmt ? texte(0, 14, "GMT", 8, 0, N) : ""); }
   function guichet(x, w, id) { return '<rect x="' + x + '" y="-12" width="' + w + '" height="24" rx="1.5" fill="#fff" stroke="#AEB6C1" stroke-width="1.4"/><text data-t="' + id + '" transform="translate(' + (x + w / 2) + ' .8) scale(.86 1)" font-size="19" font-weight="500" fill="#16181D" text-anchor="middle" dominant-baseline="central"></text>'; }
 
+  function boitier(o) { return o.poussoirs ? "boitier-poussoirs.webp" : "boitier.webp"; }
   function dessine(ref, base) {
     var o = OPT[ref], u = "c" + (++no), h = "", i, p;
-    h += '<defs><linearGradient id="' + u + 'a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7F8FA"/><stop offset=".3" stop-color="#AEB5BE"/><stop offset=".5" stop-color="#EFF1F4"/><stop offset=".72" stop-color="#8C949F"/><stop offset="1" stop-color="#DDE1E6"/></linearGradient>' +
-      '<radialGradient id="' + u + 'd"><stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#E9EDF2"/></radialGradient>' +
-      '<pattern id="' + u + 'c" width="66.6" height="46" patternUnits="userSpaceOnUse" x="-100"><rect width="66.6" height="46" fill="#17181C"/><rect x="2" y="2" width="62.6" height="42" rx="9" fill="#212329"/></pattern>' +
+    h += '<defs><radialGradient id="' + u + 'd" cx=".5" cy=".56" r=".56"><stop offset=".55" stop-color="#FBFCFD"/><stop offset=".86" stop-color="#EEF0F3"/><stop offset="1" stop-color="#C9CDD3"/></radialGradient>' +
       '<clipPath id="' + u + 'l"><path d="M-42 75A42 42 0 0 1 42 75A14 14 0 0 0 14 75Q0 88 -14 75A14 14 0 0 0 -42 75Z"/></clipPath></defs>';
-    h += '<g class="bracelet"><rect x="-100" y="-1000" width="200" height="840" fill="url(#' + u + 'c)"/><rect x="-100" y="160" width="200" height="840" fill="url(#' + u + 'c)"/><path d="M-90 -1000V-160M90 -1000V-160M-90 160V1000M90 160V1000" stroke="#5B606A" stroke-width="2" stroke-dasharray="11 7"/></g>';
-    [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(function (k) { h += '<path transform="scale(' + k + ')" d="M96 -150L101 -236Q112 -246 123 -234Q136 -176 160 -120Z" fill="url(#' + u + 'a)" stroke="#7E8691" stroke-width="1"/>'; });
-    h += '<g fill="url(#' + u + 'a)" stroke="#7E8691"><rect x="196" y="-19" width="33" height="38" rx="5"/><path d="M203 -12H227M203 -6H227M203 0H227M203 6H227M203 12H227" stroke-width="1.6"/>' + (o.poussoirs ? '<g transform="rotate(-32)"><rect x="196" y="-7" width="20" height="14"/><rect x="214" y="-13" width="17" height="26" rx="4"/></g><g transform="rotate(32)"><rect x="196" y="-7" width="20" height="14"/><rect x="214" y="-13" width="17" height="26" rx="4"/></g>' : "") + "</g>";
-    h += '<circle r="202" fill="url(#' + u + 'a)" stroke="#7E8691"/><circle r="188" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><circle r="168" fill="#8A929D"/><circle r="164" fill="url(#' + u + 'd)"/>';
+    h += '<circle r="165" fill="url(#' + u + 'd)"/>';
     for (i = 0; i < 60; i++) h += trait(i * 6, i % 5 ? 151 : 149, 157, i % 5 ? 1.5 : 4, N);
     for (i = 1; i < 12; i += 2) {
       var court = (i === 3 && (o.date || o.cd || o.c24 && o.c24[0])) || (i === 9 && o.cj);
@@ -50,7 +47,8 @@
     if (o.c24) h += compteur(o.c24[0], o.c24[1], 45, "c24", vingtQuatre(45));
     if (o.gmt) h += compteur(0, o.gmt, 45, "gmt", vingtQuatre(45, 1));
     h += '<g class="aig" fill="' + B + '"><path data-m="h" d="M-4 14L-3.4 0L-6 -66L0 -86L6 -66L3.4 0L4 14Z"/><path data-m="m" d="M-3 16L-2.8 0L-4.6 -112L0 -133L4.6 -112L2.8 0L3 16Z"/><circle r="9"/>' + (o.s ? '<g data-m="s"><path d="M-2.6 32H2.6L.8 0L.5 -133H-.5L-.8 0Z"/><circle r="5.4"/></g>' : "") + '<circle r="2.2" fill="#8FB4CC"/></g>';
-    return '<svg xmlns="' + NS + '" viewBox="-245 -260 490 520" font-family="Inter,sans-serif" aria-hidden="true" focusable="false">' + h + "</svg>";
+    h += '<image href="' + base + "assets/img/" + boitier(o) + '" x="-212.3" y="-340.8" width="456.6" height="739.1"/>';
+    return '<svg xmlns="' + NS + '" viewBox="-232 -346 464 750" font-family="Inter,sans-serif" aria-hidden="true" focusable="false">' + h + "</svg>";
   }
 
   function fuseau(d) {
@@ -89,6 +87,7 @@
   /* Essayage : un bouton par montre */
   var choix = document.querySelector("[data-essai]");
   if (choix && hero) {
+    new Image().src = "assets/img/" + boitier({ poussoirs: 1 }); /* prête avant le premier essai de la GMT */
     var lien = document.querySelector("[data-essai-lien]"), dit = document.querySelector("[data-essai-texte]");
     choix.addEventListener("click", function (ev) {
       var b = ev.target.closest("button"); if (!b) return;
