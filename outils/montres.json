@@ -1,0 +1,56 @@
+{
+  "contact": "contact@exemple.fr",
+  "montres": [
+    {
+      "ref": "QBB-001",
+      "nom": "Trois aiguilles",
+      "resume": "L'essentiel : les heures, les minutes et la seconde au centre.",
+      "texte": "Un cadran blanc dégagé, des chiffres et des aiguilles bleus. Rien d'autre que l'heure, lisible d'un coup d'œil.",
+      "seconde": "Au centre",
+      "date": "Non",
+      "prix": null,
+      "diametre": null,
+      "epaisseur": null,
+      "matiere_boitier": null,
+      "verre": null,
+      "mouvement": null,
+      "etancheite": null,
+      "matiere_bracelet": null,
+      "garantie": null
+    },
+    {
+      "ref": "QDBB-001",
+      "nom": "Trois aiguilles et date",
+      "resume": "Le même cadran, avec la date à 3 heures.",
+      "texte": "La version de tous les jours : une fenêtre de date à 3 heures s'ajoute aux trois aiguilles, sans charger le cadran.",
+      "seconde": "Au centre",
+      "date": "À 3 heures",
+      "prix": null,
+      "diametre": null,
+      "epaisseur": null,
+      "matiere_boitier": null,
+      "verre": null,
+      "mouvement": null,
+      "etancheite": null,
+      "matiere_bracelet": null,
+      "garantie": null
+    },
+    {
+      "ref": "QPSBB-001",
+      "nom": "Petite seconde",
+      "resume": "La seconde a son propre cadran, à 6 heures.",
+      "texte": "Deux aiguilles au centre et une petite seconde à 6 heures, dans un compteur finement strié. La plus classique des trois.",
+      "seconde": "Petit compteur à 6 heures",
+      "date": "Non",
+      "prix": null,
+      "diametre": null,
+      "epaisseur": null,
+      "matiere_boitier": null,
+      "verre": null,
+      "mouvement": null,
+      "etancheite": null,
+      "matiere_bracelet": null,
+      "garantie": null
+    }
+  ]
+}

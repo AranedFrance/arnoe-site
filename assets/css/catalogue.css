@@ -1,0 +1,117 @@
+/* ==========================================================
+   ARNOE — Catalogue (accueil et pages des montres)
+   ========================================================== */
+.header .brand img{height:28px}
+.header.scrolled .brand img{height:24px}
+.footer .brand img{height:32px}
+.footer .ft{font:600 14px var(--ar-font-text);letter-spacing:0;color:#fff;margin-bottom:16px}
+h1,h2{font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+.bloc h2{font-size:clamp(2rem,3.6vw,2.875rem)}
+
+/* --- Ouverture --- */
+.ouverture{display:grid;grid-template-columns:1fr 1fr;min-height:min(760px,calc(100vh - 76px))}
+.ouverture .t{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:28px;padding:64px 64px 64px max(32px,calc((100vw - 1160px)/2 + 32px))}
+.ouverture h1{font-size:clamp(2.75rem,5.2vw,4.5rem);line-height:1.02}
+.ouverture p{font-size:19px;color:var(--ar-granit);max-width:30em}
+.ouverture .v{position:relative;overflow:hidden;background:#b98a5e}
+.ouverture .v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;animation:pose 1400ms var(--ar-ease) both}
+@keyframes pose{from{transform:scale(1.06)}}
+
+/* --- Blocs --- */
+.bloc{padding:112px 0}
+.clair{background:var(--ar-blanc);border-block:1px solid var(--ar-border)}
+.tete{margin-bottom:48px}
+.tete p{margin-top:12px;font-size:18px;color:var(--ar-granit)}
+
+/* --- Cartes montres --- */
+.cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.cartes.deux{grid-template-columns:repeat(2,minmax(0,400px));margin-top:40px}
+.carte a{display:block;color:inherit;text-decoration:none}
+.carte .photo{display:block;position:relative;overflow:hidden;border-radius:var(--ar-radius-m);margin-bottom:20px}
+.carte .photo img{width:100%;height:auto}
+.carte .photo .alt{position:absolute;inset:0;height:100%;opacity:0;transition:opacity 450ms var(--ar-ease)}
+@media (hover:hover){.carte a:hover .alt{opacity:1}}
+.carte a:focus-visible .alt{opacity:1}
+.carte h3{font-size:26px;font-weight:700}
+.carte .ref{display:block;font-size:14px;color:var(--ar-granit);margin-top:2px}
+.carte .res{display:block;margin-top:12px;color:var(--ar-texte)}
+.carte .bas{display:flex;justify-content:space-between;gap:16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--ar-border);font-size:15px;color:var(--ar-granit)}
+.carte .lien{font-weight:600;color:var(--ar-lac)}
+.carte a:hover .lien{text-decoration:underline;text-underline-offset:4px}
+
+/* --- Comparatif --- */
+.tableau{overflow-x:auto}
+.tableau table{width:100%;min-width:680px;border-collapse:collapse;table-layout:fixed}
+.tableau td,.tableau th{padding:16px 16px 16px 0;text-align:left;vertical-align:top;border-top:1px solid var(--ar-border);font-weight:400}
+.tableau thead td,.tableau thead th{border:0;padding-bottom:24px}
+.tableau tr>:first-child{width:18%}
+.tableau tbody th{font-weight:600;color:var(--ar-encre)}
+.tableau thead a{color:inherit;text-decoration:none;display:block}
+.tableau thead img{width:100%;max-width:220px;height:auto;clip-path:circle(40.5% at 49.5% 50%);margin:0 0 4px -20px}
+.tableau thead b{display:block;font:700 20px/1.2 var(--ar-font-display);color:var(--ar-encre)}
+.tableau thead small{color:var(--ar-granit);font-size:14px}
+.tableau thead a:hover b{text-decoration:underline;text-underline-offset:4px}
+#comparer h3{font-size:24px;margin:64px 0 20px}
+.commun{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:24px;color:var(--ar-granit);font-size:15px}
+.commun b{display:block;color:var(--ar-encre);font-weight:600;margin-bottom:2px}
+
+/* --- Savoie --- */
+.savoie{background:var(--ar-encre);color:#C3C8D0}
+.savoie .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center;padding-top:96px;padding-bottom:96px}
+.savoie h2{color:#fff;font-size:clamp(2rem,3.6vw,2.875rem)}
+.savoie p{margin-top:20px;font-size:18px;max-width:28em}
+.savoie img{width:100%;height:auto;border-radius:var(--ar-radius-m)}
+
+/* --- Contact --- */
+.ecrire p{margin:16px 0 28px;font-size:18px;color:var(--ar-granit);max-width:34em}
+
+/* --- Page montre --- */
+.fiche{padding:32px 0 104px}
+.fil{display:flex;gap:10px;font-size:14px;color:var(--ar-granit);margin-bottom:24px}
+.fil a{color:var(--ar-lac)}
+.cols{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:56px;align-items:start}
+.tour{position:sticky;top:88px}
+.scene{position:relative;aspect-ratio:4/3;border-radius:var(--ar-radius-m);overflow:hidden;background:#b98a5e;cursor:grab;touch-action:pan-y;user-select:none}
+.scene.prise{cursor:grabbing}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 220ms linear;pointer-events:none}
+.scene img.on{opacity:1}
+.fl{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ar-encre);font:500 26px/1 var(--ar-font-text);cursor:pointer}
+.fl.g{left:14px}.fl.d{right:14px}
+.fl:hover{background:#fff}
+.pouces{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:12px}
+.pouces button{padding:0;border:0;background:none;border-radius:var(--ar-radius-s);overflow:hidden;cursor:pointer;outline:2px solid transparent;outline-offset:2px}
+.pouces img{width:100%;height:auto}
+.pouces button[aria-pressed="true"]{outline-color:var(--ar-encre)}
+.pouces button:focus-visible{outline-color:var(--ar-lac)}
+.aide{margin-top:12px;font-size:14px;color:var(--ar-granit)}
+.infos h1{font-size:clamp(2.25rem,3.8vw,3.25rem);line-height:1.04}
+.infos .ref{margin-top:10px;color:var(--ar-granit)}
+.infos .texte{margin-top:24px;font-size:18px}
+.infos .prix{margin:28px 0 16px;font-size:20px;font-weight:600;color:var(--ar-encre)}
+.infos dl{margin-top:40px}
+.infos dl div{display:grid;grid-template-columns:8.5em 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--ar-border);font-size:15px}
+.infos dt{font-weight:600;color:var(--ar-encre)}
+.infos dd{color:var(--ar-granit)}
+.infos .note{padding-top:16px;border-top:1px solid var(--ar-border);font-size:14px;color:var(--ar-granit)}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:40px}
+.details img{width:100%;height:auto;border-radius:var(--ar-radius-m)}
+.details figcaption{margin-top:12px;font-size:15px;color:var(--ar-granit)}
+
+@media (max-width:900px){
+  .ouverture{grid-template-columns:1fr;min-height:0}
+  .ouverture .t{padding:48px 32px;gap:22px}
+  .ouverture .v{aspect-ratio:1/1.05}
+  .cartes,.cartes.deux{grid-template-columns:repeat(2,1fr)}
+  .cols,.savoie .wrap{grid-template-columns:minmax(0,1fr);gap:40px}
+  .tour{position:static}
+  .commun{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .bloc{padding:72px 0}
+  .ouverture .t{padding:40px 20px}
+  .cartes,.cartes.deux{grid-template-columns:1fr;gap:48px}
+  .savoie .wrap{padding-top:72px;padding-bottom:72px}
+  .details{gap:14px}
+  .tableau tr>:first-child{width:92px}
+  .tableau table{min-width:600px}
+}

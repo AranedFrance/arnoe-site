@@ -1,7 +1,16 @@
-# arnoe : design pack
+# arnoe : catalogue et design pack
 
-Page statique qui présente l'identité arnoe : logo, couleurs, typographie, animation et supports.
-Ouvrir `design-pack.html` dans un navigateur. Aucune installation n'est nécessaire.
+Site statique, sans installation :
+
+- `index.html` : le catalogue des montres, avec une page par modèle dans `montres/` ;
+- `design-pack.html` : l'identité arnoe (logo, couleurs, typographie, animation et supports).
+
+## Mettre à jour le catalogue
+
+1. Modifier `outils/montres.json` : prix, diamètre, mouvement, e-mail de contact, etc.
+2. Lancer `python outils/construire.py`, qui réécrit `index.html` et `montres/`.
+
+Une caractéristique laissée à `null` n'est pas affichée. Ne pas modifier les pages du catalogue à la main : elles seraient écrasées.
 
 ## Contenu
 
@@ -12,6 +21,7 @@ Ouvrir `design-pack.html` dans un navigateur. Aucune installation n'est nécessa
 | `assets/design-pack/google-workspace/` | Fichiers sources à importer dans Google Slides, Docs et Sheets |
 | `assets/design-pack/papeterie/` | Cartes de visite (PDF, 3 mm de fond perdu) et tampons (SVG, PNG) |
 | `assets/design-pack/signature-email/` | Signatures Gmail et leur guide d'installation |
+| `assets/montres/` | Photos allégées pour le web, tirées du dossier Gamme du Drive partagé |
 | `assets/fonts/` | Rokkitt et Inter, licence OFL |
 
 ## Modèles Google
@@ -24,6 +34,8 @@ Pour démarrer un document : Fichier, puis Créer une copie.
 
 ## À compléter avant diffusion
 
+- Catalogue : prix, dimensions, matières, mouvement et étanchéité manquent ; `contact@exemple.fr` est une adresse fictive.
+- Les pages sont masquées aux moteurs de recherche (`noindex` et `robots.txt`).
 - Les noms, coordonnées, SIRET et chiffres sont fictifs.
 - Les valeurs CMJN sont indicatives : demander une épreuve à l'imprimeur.
 - La croix blanche sur fond rouge peut rappeler la croix suisse : faire valider le logo par un conseil en marques.

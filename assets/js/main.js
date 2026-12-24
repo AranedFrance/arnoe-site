@@ -26,9 +26,9 @@
   if ("IntersectionObserver" in window) {
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          links.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id); });
-        }
+        links.forEach(function (a) {
+          if (a.getAttribute("href") === "#" + en.target.id) a.classList.toggle("active", en.isIntersecting);
+        });
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
     sections.forEach(function (s) { spy.observe(s); });
