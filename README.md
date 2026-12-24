@@ -21,7 +21,7 @@ Une caractéristique laissée à `null` n'est pas affichée. Ne pas modifier les
 | `assets/design-pack/google-workspace/` | Fichiers sources à importer dans Google Slides, Docs et Sheets |
 | `assets/design-pack/papeterie/` | Cartes de visite (PDF, 3 mm de fond perdu) et tampons (SVG, PNG) |
 | `assets/design-pack/signature-email/` | Signatures Gmail et leur guide d'installation |
-| `assets/montres/` | Photos allégées pour le web, tirées du dossier Gamme du Drive partagé |
+| `assets/montres/` | Images allégées pour le web, tirées du dossier Gamme ; logo corrigé sur les cadrans de cinq modèles |
 | `assets/fonts/` | Rokkitt et Inter, licence OFL |
 
 ## Modèles Google
@@ -34,7 +34,7 @@ Pour démarrer un document : Fichier, puis Créer une copie.
 
 ## À compléter avant diffusion
 
-- Catalogue : prix, dimensions, matières, mouvement et étanchéité manquent ; `contact@exemple.fr` est une adresse fictive.
+- Catalogue : prix, dimensions, matières et étanchéité manquent ; `contact@exemple.fr` est une adresse fictive.
 - Les pages sont masquées aux moteurs de recherche (`noindex` et `robots.txt`).
 - Les noms, coordonnées, SIRET et chiffres sont fictifs.
 - Les valeurs CMJN sont indicatives : demander une épreuve à l'imprimeur.

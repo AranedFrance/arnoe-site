@@ -12,12 +12,13 @@ RACINE = Path(__file__).resolve().parent.parent
 D = json.loads((RACINE / "outils" / "montres.json").read_text(encoding="utf-8"))
 M, MAIL = D["montres"], D["contact"]
 VUES = [(0, "Face"), (60, "Vue à 60°"), (120, "Vue à 120°"), (180, "Dos"), (240, "Vue à 240°"), (300, "Vue à 300°")]
-# Ce que montrent les photos, commun aux trois montres
-COMMUN = [("Cadran", "Blanc, chiffres pairs et index bleus"), ("Aiguilles", "Bleues"),
+# Ce que montrent les photos, commun à toutes les montres
+COMMUN = [("Cadran", "Blanc, chiffres et index bleus"), ("Aiguilles", "Bleues"),
           ("Boîtier", "Rond, finition polie, couronne cannelée"), ("Bracelet", "Noir, motif façon crocodile"),
           ("Fermoir", "Boucle déployante")]
+INDIC = [("seconde", "Seconde"), ("jour", "Jour"), ("date", "Date"), ("autre", "Autre indication"), ("mouvement", "Mouvement"), ("pile", "Pile"), ("precision", "Précision")]
 TECH = [("diametre", "Diamètre"), ("epaisseur", "Épaisseur"), ("matiere_boitier", "Matière du boîtier"), ("verre", "Verre"),
-        ("mouvement", "Mouvement"), ("etancheite", "Étanchéité"), ("matiere_bracelet", "Matière du bracelet"), ("garantie", "Garantie")]
+        ("etancheite", "Étanchéité"), ("matiere_bracelet", "Matière du bracelet"), ("garantie", "Garantie")]
 
 
 def typo(h):
@@ -56,7 +57,7 @@ def page(titre, desc, corps, base="", script=""):
 <footer class="footer">
   <div class="wrap">
     <div class="top">
-      <div class="brand"><img src="{a}assets/img/logo-horizontal-negatif.svg" alt="arnoe" width="181" height="32"><p>Trois montres au cadran blanc, marquées de la croix de Savoie.</p></div>
+      <div class="brand"><img src="{a}assets/img/logo-horizontal-negatif.svg" alt="arnoe" width="181" height="32"><p>Huit montres à quartz au cadran blanc, marquées de la croix de Savoie.</p></div>
       <div><h2 class="ft">Les montres</h2><ul>{liens}</ul></div>
       <div><h2 class="ft">Contact</h2><ul><li><a href="mailto:{MAIL}">{MAIL}</a></li></ul></div>
     </div>
@@ -64,7 +65,7 @@ def page(titre, desc, corps, base="", script=""):
     <div class="bottom"><span>© <span id="year">2026</span> arnoe</span><span>Visuels de présentation, non contractuels.</span></div>
   </div>
 </footer>
-<script src="{a}assets/js/main.js?v=1"></script>
+<script src="{a}assets/js/main.js?v=2"></script>
 {script}</body>
 </html>
 """
@@ -78,9 +79,9 @@ def page(titre, desc, corps, base="", script=""):
 <meta name="theme-color" content="#16181D">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="{a}assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{a}assets/css/tokens.css?v=1">
-<link rel="stylesheet" href="{a}assets/css/style.css?v=1">
-<link rel="stylesheet" href="{a}assets/css/catalogue.css?v=1">
+<link rel="stylesheet" href="{a}assets/css/tokens.css?v=2">
+<link rel="stylesheet" href="{a}assets/css/style.css?v=2">
+<link rel="stylesheet" href="{a}assets/css/catalogue.css?v=2">
 </head>
 """ + typo(h)
 
@@ -99,16 +100,15 @@ def carte(m, a="", niveau="h3"):
 
 
 def accueil():
-    lignes = [("Seconde", [m["seconde"] for m in M]), ("Date", [m["date"] for m in M])]
-    lignes += [(t, [m[c] or "À venir" for m in M]) for c, t in TECH if any(m[c] for m in M)]
-    lignes += [("Prix", [m["prix"] or "À venir" for m in M])]
-    tetes = "".join(f"""<th scope="col"><a href="montres/{m['ref'].lower()}.html"><img src="assets/montres/{m['ref'].lower()}-cadran.webp" alt="" width="800" height="800" loading="lazy"><b>{m['nom']}</b><small>{m['ref']}</small></a></th>""" for m in M)
-    corps_t = "".join(f'<tr><th scope="row">{t}</th>' + "".join(f"<td>{escape(v)}</td>" for v in vs) + "</tr>" for t, vs in lignes)
+    cols = [("seconde", "Seconde"), ("jour", "Jour"), ("date", "Date"), ("autre", "Autre indication"), ("mouvement", "Mouvement")]
+    cols += [c for c in TECH + [("prix", "Prix")] if any(m[c[0]] for m in M)]
+    tetes = "".join(f'<th scope="col">{t}</th>' for _, t in cols)
+    corps_t = "".join(f"""<tr><th scope="row"><a href="montres/{m['ref'].lower()}.html"><img src="assets/montres/{m['ref'].lower()}-cadran.webp" alt="" width="374" height="374" loading="lazy"><span><b>{m['nom']}</b><small>{m['ref']}</small></span></a></th>""" + "".join(f"<td>{escape(m[c]) if m[c] else '<span class=non>Non</span>'}</td>" for c, _ in cols) + "</tr>" for m in M)
     commun = "".join(f"<li><b>{t}</b>{v}</li>" for t, v in COMMUN)
-    return page("arnoe : montres au cadran blanc", "Le catalogue arnoe : trois montres au cadran blanc et aux aiguilles bleues, marquées de la croix de Savoie.", f"""<section class="ouverture">
+    return page("arnoe : montres au cadran blanc", "Le catalogue arnoe : huit montres à quartz au cadran blanc et aux aiguilles bleues, marquées de la croix de Savoie.", f"""<section class="ouverture">
   <div class="t">
-    <h1>Trois montres, un même cadran blanc.</h1>
-    <p>Chiffres et aiguilles bleus, bracelet noir, croix de Savoie. Choisissez la vôtre : trois aiguilles, avec la date ou avec la petite seconde.</p>
+    <h1>Huit montres, un même cadran blanc.</h1>
+    <p>Chiffres et aiguilles bleus, bracelet noir, croix de Savoie. Des trois aiguilles au second fuseau horaire, choisissez ce que votre montre vous dit.</p>
     <a class="btn btn-primary" href="#gamme">Voir la gamme</a>
   </div>
   <div class="v"><img src="assets/montres/accueil.webp" alt="Montre arnoe QPSBB-001 au cadran blanc, posée sur du bois" width="1200" height="1700" fetchpriority="high"></div>
@@ -125,9 +125,9 @@ def accueil():
 
 <section class="bloc clair" id="comparer">
   <div class="wrap">
-    <div class="tete reveal"><h2>Ce qui les distingue</h2><p>Même boîtier, même bracelet. La différence se lit sur le cadran.</p></div>
-    <div class="tableau reveal" tabindex="0" role="region" aria-label="Comparatif des trois montres">
-      <table><thead><tr><td></td>{tetes}</tr></thead><tbody>{corps_t}</tbody></table>
+    <div class="tete reveal"><h2>Ce qui les distingue</h2><p>Même cadran blanc, même bracelet. Les indications et le mouvement changent.</p></div>
+    <div class="tableau reveal" tabindex="0" role="region" aria-label="Comparatif des huit montres">
+      <table><thead><tr><th scope="col">Montre</th>{tetes}</tr></thead><tbody>{corps_t}</tbody></table>
     </div>
     <h3 class="reveal">Ce qu'elles partagent</h3>
     <ul class="commun reveal">{commun}</ul>
@@ -153,22 +153,37 @@ def accueil():
 def fiche(m):
     k = m["ref"].lower()
     a = "../"
-    photos = "".join(f'<img{" class=on" if i == 0 else ""} src="{a}assets/montres/{k}-{g:03d}.webp" srcset="{a}assets/montres/{k}-{g:03d}-800.webp 800w, {a}assets/montres/{k}-{g:03d}.webp 1400w" sizes="(max-width:900px) 100vw, 660px" alt="Montre arnoe {m["ref"]} : {t.lower()}" width="1400" height="1050" draggable="false"{"" if i == 0 else " loading=lazy"}>' for i, (g, t) in enumerate(VUES))
-    pouces = "".join(f'<button type="button" aria-label="{t}" aria-pressed="{"true" if i == 0 else "false"}"><img src="{a}assets/montres/{k}-{g:03d}-800.webp" alt="" width="800" height="600" loading="lazy"></button>' for i, (g, t) in enumerate(VUES))
-    specs = [("Seconde", m["seconde"]), ("Date", m["date"])] + COMMUN + [(t, m[c]) for c, t in TECH if m[c]]
+    l, h = m["image"]
+    hd = l == 1400  # seules ces photos existent aussi en 800 px, au format paysage
+    petit = "-800" if hd else ""
+    srcset = lambda g: f'srcset="{a}assets/montres/{k}-{g:03d}-800.webp 800w, {a}assets/montres/{k}-{g:03d}.webp 1400w" sizes="(max-width:900px) 100vw, 660px" ' if hd else ""
+    photos = "".join(f'<img{" class=on" if i == 0 else ""} src="{a}assets/montres/{k}-{g:03d}.webp" {srcset(g)}alt="Montre arnoe {m["ref"]} : {t.lower()}" width="{l}" height="{h}" draggable="false"{"" if i == 0 else " loading=lazy"}>' for i, (g, t) in enumerate(VUES))
+    pouces = "".join(f'<button type="button" aria-label="{t}" aria-pressed="{"true" if i == 0 else "false"}"><img src="{a}assets/montres/{k}-{g:03d}{petit}.webp" alt="" width="{l}" height="{h}" loading="lazy"></button>' for i, (g, t) in enumerate(VUES))
+    note_image = f'<p class="aide">{m["note_image"]}</p>' if m["note_image"] else ""
+    details = f"""<section class="bloc clair">
+  <div class="wrap">
+    <h2 class="reveal">De plus près</h2>
+    <div class="details">
+      <figure class="reveal"><img src="{a}assets/montres/{k}-cadran.webp" alt="Cadran de la montre {m['ref']}" width="800" height="800" loading="lazy"><figcaption>Le cadran, ses chiffres et ses aiguilles bleus</figcaption></figure>
+      <figure class="reveal"><img src="{a}assets/montres/{k}-fermoir.webp" alt="Boucle déployante de la montre {m['ref']}" width="800" height="800" loading="lazy"><figcaption>La couronne et la boucle déployante</figcaption></figure>
+    </div>
+  </div>
+</section>
+""" if hd else ""
+    specs = [(t, m[c]) for c, t in INDIC if m[c]] + COMMUN + [(t, m[c]) for c, t in TECH if m[c]]
     dl = "".join(f"<div><dt>{t}</dt><dd>{escape(v)}</dd></div>" for t, v in specs)
-    manque = "" if all(m[c] for c, _ in TECH) else '<p class="note">Les dimensions et les caractéristiques techniques seront bientôt précisées.</p>'
-    autres = "\n".join(carte(x, a) for x in M if x is not m)
+    manque = "" if all(m[c] for c, _ in TECH) else '<p class="note">Les dimensions, les matières et l’étanchéité seront bientôt précisées.</p>'
+    autres = "\n".join(carte(M[(M.index(m) + n) % len(M)], a) for n in (1, 2, 3))
     return page(f'{m["ref"]}, {m["nom"].lower()} : montre arnoe', f'Montre arnoe {m["ref"]}. {m["resume"]}', f"""<section class="fiche">
   <div class="wrap">
     <nav class="fil" aria-label="Fil d'Ariane"><a href="{a}index.html#gamme">La gamme</a><span aria-hidden="true">/</span><span aria-current="page">{m['ref']}</span></nav>
     <div class="cols">
-      <div class="tour" data-tour>
+      <div class="tour{"" if hd else " portrait"}" style="--l:{l};--h:{h}" data-tour>
         <div class="scene">{photos}
           <button type="button" class="fl g" aria-label="Vue précédente">‹</button><button type="button" class="fl d" aria-label="Vue suivante">›</button>
         </div>
         <div class="pouces">{pouces}</div>
-        <p class="aide">Faites glisser la photo pour tourner autour de la montre.</p>
+        <p class="aide">Faites glisser la photo pour tourner autour de la montre.</p>{note_image}
       </div>
       <div class="infos">
         <h1>{m['nom']}</h1>
@@ -182,23 +197,14 @@ def fiche(m):
     </div>
   </div>
 </section>
-<section class="bloc clair">
+{details}<section class="bloc">
   <div class="wrap">
-    <h2 class="reveal">De plus près</h2>
-    <div class="details">
-      <figure class="reveal"><img src="{a}assets/montres/{k}-cadran.webp" alt="Cadran de la montre {m['ref']}" width="800" height="800" loading="lazy"><figcaption>Le cadran, ses chiffres pairs et ses aiguilles bleues</figcaption></figure>
-      <figure class="reveal"><img src="{a}assets/montres/{k}-fermoir.webp" alt="Boucle déployante de la montre {m['ref']}" width="800" height="800" loading="lazy"><figcaption>La couronne et la boucle déployante</figcaption></figure>
-    </div>
-  </div>
-</section>
-<section class="bloc">
-  <div class="wrap">
-    <h2 class="reveal">Les deux autres montres</h2>
-    <div class="cartes deux">
+    <h2 class="reveal">Autres montres de la gamme</h2>
+    <div class="cartes trois">
 {autres}
     </div>
   </div>
-</section>""", a, f'<script src="{a}assets/js/tour.js?v=1"></script>\n')
+</section>""", a, f'<script src="{a}assets/js/tour.js?v=2"></script>\n')
 
 
 def ecrire(chemin, contenu):
