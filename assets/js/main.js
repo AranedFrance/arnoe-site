@@ -95,7 +95,7 @@
         en.target.classList.add("in");
         io.unobserve(en.target);
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.12, rootMargin: "100000px 0px 0px 0px" });
     reveals.forEach(function (r) { io.observe(r); });
   } else {
     reveals.forEach(function (r) { r.classList.add("in"); });

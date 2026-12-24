@@ -3,6 +3,8 @@
    Polices : Rokkitt (titres) + Inter (texte et chiffres), licence OFL
    ========================================================== */
 :root {
+  --ar-bleu:#12315F;        /* bleu des aiguilles : grands aplats du site */
+  --ar-bleu-nuit:#0C2347;   /* pied de page */
   /* --- Couleurs de marque --- */
   --ar-encre:         #16181D; /* primaire : titres, fonds forts (couleur du logo) */
   --ar-rouge:         #D2122E; /* accent rare : la Savoie (couleur du logo) */

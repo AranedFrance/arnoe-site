@@ -65,7 +65,8 @@ def page(titre, desc, corps, base="", script=""):
     <div class="bottom"><span>© <span id="year">2026</span> arnoe</span><span>Visuels de présentation, non contractuels.</span></div>
   </div>
 </footer>
-<script src="{a}assets/js/main.js?v=3"></script>
+<script src="{a}assets/js/main.js?v=6"></script>
+<script src="{a}assets/js/cadran.js?v=6"></script>
 {script}</body>
 </html>
 """
@@ -76,12 +77,12 @@ def page(titre, desc, corps, base="", script=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(titre)}</title>
 <meta name="description" content="{escape(desc)}">
-<meta name="theme-color" content="#16181D">
+<meta name="theme-color" content="#12315F">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="{a}assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{a}assets/css/tokens.css?v=3">
-<link rel="stylesheet" href="{a}assets/css/style.css?v=3">
-<link rel="stylesheet" href="{a}assets/css/catalogue.css?v=3">
+<link rel="stylesheet" href="{a}assets/css/tokens.css?v=6">
+<link rel="stylesheet" href="{a}assets/css/style.css?v=6">
+<link rel="stylesheet" href="{a}assets/css/catalogue.css?v=6">
 </head>
 """ + typo(h)
 
@@ -104,14 +105,17 @@ def accueil():
     cols += [c for c in [("etancheite", "Étanchéité"), ("prix", "Prix")] if any(m[c[0]] for m in M)]
     tetes = "".join(f'<th scope="col">{t}</th>' for _, t in cols)
     corps_t = "".join(f"""<tr><th scope="row"><a href="montres/{m['ref'].lower()}.html"><img src="assets/montres/{m['ref'].lower()}-cadran.webp" alt="" width="374" height="374" loading="lazy"><span><b>{m['nom']}</b><small>{m['ref']}</small></span></a></th>""" + "".join(f"<td>{escape(m[c]) if m[c] else '<span class=non>Non</span>'}</td>" for c, _ in cols) + "</tr>" for m in M)
+    essai = "".join(f'<button type="button" value="{m["ref"]}" data-dit="{escape(m["resume"])}" aria-pressed="{"true" if i == 4 else "false"}">{m["nom"]}</button>' for i, m in enumerate(M))
     commun = "".join(f"<li><b>{t}</b>{v}</li>" for t, v in COMMUN)
     return page("arnoe : montres au cadran blanc", "Le catalogue arnoe : huit montres à quartz au cadran blanc et aux aiguilles bleues, marquées de la croix de Savoie.", f"""<section class="ouverture">
   <div class="t">
     <h1>Huit montres, un même cadran blanc.</h1>
-    <p>Chiffres et aiguilles bleus, bracelet noir, croix de Savoie. Des trois aiguilles au second fuseau horaire, choisissez ce que votre montre vous dit.</p>
-    <a class="btn btn-primary" href="#gamme">Voir la gamme</a>
+    <p class="intro">Essayez-les : ce cadran est à l'heure, choisissez ce qu'il vous dit.</p>
+    <div class="essai" data-essai role="group" aria-label="Choisir une montre">{essai}</div>
+    <p class="dit" data-essai-texte aria-live="polite">{M[4]['resume']}</p>
+    <a class="btn btn-clair" data-essai-lien href="montres/{M[4]['ref'].lower()}.html">Voir cette montre</a>
   </div>
-  <div class="v"><img src="assets/montres/accueil.webp" alt="Montre arnoe QPSBB-001 au cadran blanc, posée sur du bois" width="1200" height="1700" fetchpriority="high"></div>
+  <div class="v" role="img" aria-label="Cadran arnoe illustré, à l'heure de votre appareil"><div class="vivant" data-cadran="{M[4]['ref']}"><img src="assets/montres/accueil.webp" alt="" width="1200" height="1700"></div></div>
 </section>
 
 <section class="bloc" id="gamme">
@@ -129,23 +133,20 @@ def accueil():
     <div class="tableau reveal" tabindex="0" role="region" aria-label="Comparatif des huit montres">
       <table><thead><tr><th scope="col">Montre</th>{tetes}</tr></thead><tbody>{corps_t}</tbody></table>
     </div>
-    <h3 class="reveal">Ce qu'elles partagent</h3>
-    <ul class="commun reveal">{commun}</ul>
+    <div class="panneau reveal"><h3>Ce qu'elles partagent</h3><ul class="commun">{commun}</ul></div>
   </div>
 </section>
 
 <section class="savoie" id="savoie">
-  <div class="wrap">
-    <div class="reveal"><h2>La croix de Savoie, à la place du « o »</h2><p>Blanche sur fond rouge, elle occupe une lettre du nom et la seule touche de rouge du cadran.</p></div>
-    <img class="reveal" src="assets/montres/croix.webp" alt="Le logo arnoe et sa croix de Savoie, sur le cadran" width="900" height="591" loading="lazy">
-  </div>
+  <div class="t reveal"><h2>La croix de Savoie, à la place du « o »</h2><p>Une croix blanche sur fond rouge : le drapeau de la Savoie occupe une lettre du nom. C'est la seule touche de rouge sur le cadran.</p></div>
+  <div class="drapeau" role="img" aria-label="Le drapeau de la Savoie"></div>
 </section>
 
 <section class="bloc ecrire" id="contact">
   <div class="wrap reveal">
     <h2>Une question sur une montre ?</h2>
     <p>Disponibilité, prix, taille au poignet : écrivez-nous en précisant la référence.</p>
-    <a class="btn btn-primary" href="mailto:{MAIL}?subject=Question%20sur%20une%20montre%20arnoe">Écrire à arnoe</a>
+    <a class="btn btn-clair" href="mailto:{MAIL}?subject=Question%20sur%20une%20montre%20arnoe">Écrire à arnoe</a>
   </div>
 </section>""")
 
@@ -195,10 +196,19 @@ def fiche(m):
         <p class="ref">Référence {m['ref']}</p>
         <div class="texte"><p>{m['texte']}</p>{descriptif}</div>
         <p class="prix">{prix(m)}</p>
-        <a class="btn btn-primary" href="mailto:{MAIL}?subject=Montre%20arnoe%20{m['ref']}">Demander des informations</a>
-        <dl>{dl}</dl>
-        {manque}
+        <a class="btn btn-clair" href="mailto:{MAIL}?subject=Montre%20arnoe%20{m['ref']}">Demander des informations</a>
       </div>
+    </div>
+  </div>
+</section>
+<section class="bloc carac">
+  <div class="wrap">
+    <div class="vue" role="img" aria-label="Cadran illustré de la montre {m['ref']}, à l'heure de votre appareil"><div class="vivant" data-cadran="{m['ref']}" data-base="{a}"></div></div>
+    <div class="infos">
+      <h2>Caractéristiques</h2>
+      <p class="legende">Cadran illustré, à l'heure de votre appareil.{" Le compteur GMT indique l'heure de New York." if m["ref"].startswith("QGMT") else ""}</p>
+      <dl>{dl}</dl>
+      {manque}
     </div>
   </div>
 </section>
@@ -209,7 +219,7 @@ def fiche(m):
 {autres}
     </div>
   </div>
-</section>""", a, f'<script src="{a}assets/js/tour.js?v=3"></script>\n')
+</section>""", a, f'<script src="{a}assets/js/tour.js?v=6"></script>\n')
 
 
 def ecrire(chemin, contenu):

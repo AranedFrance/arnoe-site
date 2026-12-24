@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>arnoe : montres au cadran blanc</title>
 <meta name="description" content="Le catalogue arnoe : huit montres à quartz au cadran blanc et aux aiguilles bleues, marquées de la croix de Savoie.">
-<meta name="theme-color" content="#16181D">
+<meta name="theme-color" content="#12315F">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/tokens.css?v=3">
-<link rel="stylesheet" href="assets/css/style.css?v=3">
-<link rel="stylesheet" href="assets/css/catalogue.css?v=3">
+<link rel="stylesheet" href="assets/css/tokens.css?v=6">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
+<link rel="stylesheet" href="assets/css/catalogue.css?v=6">
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -25,10 +25,12 @@
 <section class="ouverture">
   <div class="t">
     <h1>Huit montres, un même cadran blanc.</h1>
-    <p>Chiffres et aiguilles bleus, bracelet noir, croix de Savoie. Des trois aiguilles au second fuseau horaire, choisissez ce que votre montre vous dit.</p>
-    <a class="btn btn-primary" href="#gamme">Voir la gamme</a>
+    <p class="intro">Essayez-les : ce cadran est à l’heure, choisissez ce qu’il vous dit.</p>
+    <div class="essai" data-essai role="group" aria-label="Choisir une montre"><button type="button" value="QBB-001" data-dit="L&#x27;essentiel : les heures, les minutes et la seconde au centre." aria-pressed="false">Trois aiguilles</button><button type="button" value="QDBB-001" data-dit="Le même cadran, avec la date à 3 heures." aria-pressed="false">Trois aiguilles et date</button><button type="button" value="QJDBB-001" data-dit="Le jour et la date, côte à côte à 3 heures." aria-pressed="false">Jour et date</button><button type="button" value="QPSBB-001" data-dit="La seconde a son propre cadran, à 6 heures." aria-pressed="false">Petite seconde</button><button type="button" value="QLBB-001" data-dit="La lune suit son cycle au-dessus de 6 heures." aria-pressed="true">Phase de lune</button><button type="button" value="QJDLBB-001" data-dit="La phase de lune, entourée du jour et de la date." aria-pressed="false">Lune, jour et date</button><button type="button" value="QJD24BB-001" data-dit="Trois compteurs pour le jour, la date et les 24 heures." aria-pressed="false">Jour, date et 24 heures</button><button type="button" value="QGMTBB-001" data-dit="L&#x27;heure d&#x27;ici et celle d&#x27;ailleurs, sur un même cadran." aria-pressed="false">Second fuseau horaire</button></div>
+    <p class="dit" data-essai-texte aria-live="polite">La lune suit son cycle au-dessus de 6 heures.</p>
+    <a class="btn btn-clair" data-essai-lien href="montres/qlbb-001.html">Voir cette montre</a>
   </div>
-  <div class="v"><img src="assets/montres/accueil.webp" alt="Montre arnoe QPSBB-001 au cadran blanc, posée sur du bois" width="1200" height="1700" fetchpriority="high"></div>
+  <div class="v" role="img" aria-label="Cadran arnoe illustré, à l'heure de votre appareil"><div class="vivant" data-cadran="QLBB-001"><img src="assets/montres/accueil.webp" alt="" width="1200" height="1700"></div></div>
 </section>
 
 <section class="bloc" id="gamme">
@@ -117,23 +119,20 @@
     <div class="tableau reveal" tabindex="0" role="region" aria-label="Comparatif des huit montres">
       <table><thead><tr><th scope="col">Montre</th><th scope="col">Seconde</th><th scope="col">Jour</th><th scope="col">Date</th><th scope="col">Autre indication</th><th scope="col">Mouvement</th></tr></thead><tbody><tr><th scope="row"><a href="montres/qbb-001.html"><img src="assets/montres/qbb-001-cadran.webp" alt="" width="374" height="374" loading="lazy"><span><b>Trois aiguilles</b><small>QBB-001</small></span></a></th><td>Au centre</td><td><span class=non>Non</span></td><td><span class=non>Non</span></td><td><span class=non>Non</span></td><td>Quartz Miyota GM02</td></tr><tr><th scope="row"><a href="montres/qdbb-001.html"><img src="assets/montres/qdbb-001-cadran.webp" alt="" width="374" height="374" loading="lazy"><span><b>Trois aiguilles et date</b><small>QDBB-001</small></span></a></th><td>Au centre</td><td><span class=non>Non</span></td><td>À 3 heures</td><td><span class=non>Non</span></td><td>Quartz Miyota GM02</td></tr><tr><th scope="row"><a href="montres/qjdbb-001.html"><img src="assets/montres/qjdbb-001-cadran.webp" alt="" width="374" height="374" loading="lazy"><span><b>Jour et date</b><small>QJDBB-001</small></span></a></th><td>Au centre</td><td>À 3 heures</td><td>À 3 heures</td><td><span class=non>Non</span></td><td>Quartz Miyota GM02</td></tr><tr><th scope="row"><a href="montres/qpsbb-001.html"><img src="assets/montres/qpsbb-001-cadran.webp" alt="" width="374" height="374" loading="lazy"><span><b>Petite seconde</b><small>QPSBB-001</small></span></a></th><td>Compteur à 6 heures</td><td><span class=non>Non</span></td><td><span class=non>Non</span></td><td><span class=non>Non</span></td><td>Quartz Miyota 1L45</td></tr><tr><th scope="row"><a href="montres/qlbb-001.html"><img src="assets/montres/qlbb-001-cadran.webp" alt="" width="374" height="374" loading="lazy"><span><b>Phase de lune</b><small>QLBB-001</small></span></a></th><td>Au centre</td><td><span class=non>Non</span></td><td><span class=non>Non</span></td><td>Phase de lune au-dessus de 6 heures</td><td>Quartz Miyota 6P24</td></tr><tr><th scope="row"><a href="montres/qjdlbb-001.html"><img src="assets/montres/qjdlbb-001-cadran.webp" alt="" width="374" height="374" loading="lazy"><span><b>Lune, jour et date</b><small>QJDLBB-001</small></span></a></th><td>Au centre</td><td>Compteur à 9 heures</td><td>Compteur à 3 heures</td><td>Phase de lune au-dessus de 6 heures</td><td>Quartz Miyota 6P20</td></tr><tr><th scope="row"><a href="montres/qjd24bb-001.html"><img src="assets/montres/qjd24bb-001-cadran.webp" alt="" width="374" height="374" loading="lazy"><span><b>Jour, date et 24 heures</b><small>QJD24BB-001</small></span></a></th><td>Au centre</td><td>Compteur à 9 heures</td><td>Compteur à 3 heures</td><td>24 heures, compteur à 6 heures</td><td>Quartz Miyota 6P29</td></tr><tr><th scope="row"><a href="montres/qgmtbb-001.html"><img src="assets/montres/qgmtbb-001-cadran.webp" alt="" width="374" height="374" loading="lazy"><span><b>Second fuseau horaire</b><small>QGMTBB-001</small></span></a></th><td>Au centre</td><td>Compteur à 9 heures</td><td>Guichet entre 4 et 5 heures</td><td>Second fuseau (GMT) à 6 heures, 24 heures à 3 heures</td><td>Quartz Miyota JP25</td></tr></tbody></table>
     </div>
-    <h3 class="reveal">Ce qu’elles partagent</h3>
-    <ul class="commun reveal"><li><b>Cadran</b>Blanc, chiffres et index bleus</li><li><b>Aiguilles</b>Bleues</li><li><b>Boîtier</b>Rond, finition polie, couronne cannelée</li><li><b>Bracelet</b>Noir, motif façon crocodile</li><li><b>Fermoir</b>Boucle déployante</li></ul>
+    <div class="panneau reveal"><h3>Ce qu’elles partagent</h3><ul class="commun"><li><b>Cadran</b>Blanc, chiffres et index bleus</li><li><b>Aiguilles</b>Bleues</li><li><b>Boîtier</b>Rond, finition polie, couronne cannelée</li><li><b>Bracelet</b>Noir, motif façon crocodile</li><li><b>Fermoir</b>Boucle déployante</li></ul></div>
   </div>
 </section>
 
 <section class="savoie" id="savoie">
-  <div class="wrap">
-    <div class="reveal"><h2>La croix de Savoie, à la place du « o »</h2><p>Blanche sur fond rouge, elle occupe une lettre du nom et la seule touche de rouge du cadran.</p></div>
-    <img class="reveal" src="assets/montres/croix.webp" alt="Le logo arnoe et sa croix de Savoie, sur le cadran" width="900" height="591" loading="lazy">
-  </div>
+  <div class="t reveal"><h2>La croix de Savoie, à la place du « o »</h2><p>Une croix blanche sur fond rouge : le drapeau de la Savoie occupe une lettre du nom. C’est la seule touche de rouge sur le cadran.</p></div>
+  <div class="drapeau" role="img" aria-label="Le drapeau de la Savoie"></div>
 </section>
 
 <section class="bloc ecrire" id="contact">
   <div class="wrap reveal">
     <h2>Une question sur une montre ?</h2>
     <p>Disponibilité, prix, taille au poignet : écrivez-nous en précisant la référence.</p>
-    <a class="btn btn-primary" href="mailto:contact@exemple.fr?subject=Question%20sur%20une%20montre%20arnoe">Écrire à arnoe</a>
+    <a class="btn btn-clair" href="mailto:contact@exemple.fr?subject=Question%20sur%20une%20montre%20arnoe">Écrire à arnoe</a>
   </div>
 </section>
 </main>
@@ -148,6 +147,7 @@
     <div class="bottom"><span>© <span id="year">2026</span> arnoe</span><span>Visuels de présentation, non contractuels.</span></div>
   </div>
 </footer>
-<script src="assets/js/main.js?v=3"></script>
+<script src="assets/js/main.js?v=6"></script>
+<script src="assets/js/cadran.js?v=6"></script>
 </body>
 </html>
