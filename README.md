@@ -16,7 +16,7 @@ Ouvrir `design-pack.html` dans un navigateur. Aucune installation n'est nécessa
 
 ## Modèles Google
 
-- [Présentation (Slides)](https://docs.google.com/presentation/d/1UYtJjBUs-BYMur24nO5l3JFQgCs_tjcnf_rftEvAlNM/edit)
+- [Présentation (Slides)](https://docs.google.com/presentation/d/1FER1kmxzrjo_mKYbr2wUP3BPkB7i5K13JDsnez2QorY/edit)
 - [Lettre (Docs)](https://docs.google.com/document/d/1ZSqONcwjjoli1gGedJ1_nFQpu0sYFgwIiPz8BxDI6gM/edit)
 - [Tableau de bord (Sheets)](https://docs.google.com/spreadsheets/d/1StFtgF8Q6abvaYq5UnWBwHGBmnOOwqtiF3-qmXUaUks/edit)
 
