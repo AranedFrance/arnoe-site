@@ -22,6 +22,7 @@ Une caractéristique laissée à `null` n'est pas affichée. Ne pas modifier les
 | `assets/design-pack/papeterie/` | Cartes de visite (PDF, 3 mm de fond perdu) et tampons (SVG, PNG) |
 | `assets/design-pack/signature-email/` | Signatures Gmail et leur guide d'installation |
 | `assets/montres/` | Images allégées pour le web, tirées du dossier Gamme ; logo corrigé sur les cadrans de cinq modèles |
+| `assets/img/cadran-fond.webp` | Lumière et ombre du cadran animé, relevées sur la même photo |
 | `assets/img/boitier*.webp` | Boîtier et bracelet du cadran animé, détourés de la photo QGMTBB-001-0° du dossier Gamme |
 | `assets/fonts/` | Rokkitt et Inter, licence OFL |
 

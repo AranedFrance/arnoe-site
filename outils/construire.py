@@ -46,7 +46,7 @@ def page(titre, desc, corps, base="", script=""):
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="header">
   <div class="wrap">
-    <a class="brand" href="{accueil}" aria-label="arnoe, accueil"><img src="{a}assets/img/logo-savoie-couleur.svg" alt="arnoe, assemblé en Savoie" width="159" height="47"></a>
+    <a class="brand" href="{accueil}" aria-label="arnoe, accueil"><img src="{a}assets/img/logo-savoie-couleur.svg" alt="arnoe, assemblé en Savoie" width="170" height="47"></a>
     <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     <nav class="nav" id="nav" aria-label="Navigation principale">{nav}<a class="btn btn-primary" href="{"" if not base else accueil}#contact">Nous écrire</a></nav>
   </div>
@@ -57,7 +57,7 @@ def page(titre, desc, corps, base="", script=""):
 <footer class="footer">
   <div class="wrap">
     <div class="top">
-      <div class="brand"><img src="{a}assets/img/logo-savoie-negatif.svg" alt="arnoe, assemblé en Savoie" width="181" height="54"><p>Huit montres à quartz au cadran blanc, marquées de la croix de Savoie.</p></div>
+      <div class="brand"><img src="{a}assets/img/logo-savoie-negatif.svg" alt="arnoe, assemblé en Savoie" width="195" height="54"><p>Huit montres à quartz au cadran blanc, marquées de la croix de Savoie.</p></div>
       <div><h2 class="ft">Les montres</h2><ul>{liens}</ul></div>
       <div><h2 class="ft">Contact</h2><ul><li><a href="mailto:{MAIL}">{MAIL}</a></li></ul></div>
     </div>
@@ -65,8 +65,8 @@ def page(titre, desc, corps, base="", script=""):
     <div class="bottom"><span>© <span id="year">2026</span> arnoe</span><span>Visuels de présentation, non contractuels.</span></div>
   </div>
 </footer>
-<script src="{a}assets/js/main.js?v=8"></script>
-<script src="{a}assets/js/cadran.js?v=8"></script>
+<script src="{a}assets/js/main.js?v=9"></script>
+<script src="{a}assets/js/cadran.js?v=9"></script>
 {script}</body>
 </html>
 """
@@ -80,9 +80,9 @@ def page(titre, desc, corps, base="", script=""):
 <meta name="theme-color" content="#12315F">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="{a}assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{a}assets/css/tokens.css?v=8">
-<link rel="stylesheet" href="{a}assets/css/style.css?v=8">
-<link rel="stylesheet" href="{a}assets/css/catalogue.css?v=8">
+<link rel="stylesheet" href="{a}assets/css/tokens.css?v=9">
+<link rel="stylesheet" href="{a}assets/css/style.css?v=9">
+<link rel="stylesheet" href="{a}assets/css/catalogue.css?v=9">
 </head>
 """ + typo(h)
 
@@ -219,7 +219,7 @@ def fiche(m):
 {autres}
     </div>
   </div>
-</section>""", a, f'<script src="{a}assets/js/tour.js?v=8"></script>\n')
+</section>""", a, f'<script src="{a}assets/js/tour.js?v=9"></script>\n')
 
 
 def ecrire(chemin, contenu):
