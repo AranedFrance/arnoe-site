@@ -34,7 +34,7 @@ Pour démarrer un document : Fichier, puis Créer une copie.
 
 ## À compléter avant diffusion
 
-- Catalogue : prix, dimensions, matières et étanchéité manquent ; `contact@exemple.fr` est une adresse fictive.
+- Catalogue : prix, étanchéité, garantie et boîtier du modèle GMT manquent ; les autres cotes restent à confirmer sur prototype ; `contact@exemple.fr` est une adresse fictive.
 - Les pages sont masquées aux moteurs de recherche (`noindex` et `robots.txt`).
 - Les noms, coordonnées, SIRET et chiffres sont fictifs.
 - Les valeurs CMJN sont indicatives : demander une épreuve à l'imprimeur.

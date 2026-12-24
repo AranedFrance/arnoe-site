@@ -65,7 +65,7 @@ def page(titre, desc, corps, base="", script=""):
     <div class="bottom"><span>© <span id="year">2026</span> arnoe</span><span>Visuels de présentation, non contractuels.</span></div>
   </div>
 </footer>
-<script src="{a}assets/js/main.js?v=2"></script>
+<script src="{a}assets/js/main.js?v=3"></script>
 {script}</body>
 </html>
 """
@@ -79,9 +79,9 @@ def page(titre, desc, corps, base="", script=""):
 <meta name="theme-color" content="#16181D">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="{a}assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{a}assets/css/tokens.css?v=2">
-<link rel="stylesheet" href="{a}assets/css/style.css?v=2">
-<link rel="stylesheet" href="{a}assets/css/catalogue.css?v=2">
+<link rel="stylesheet" href="{a}assets/css/tokens.css?v=3">
+<link rel="stylesheet" href="{a}assets/css/style.css?v=3">
+<link rel="stylesheet" href="{a}assets/css/catalogue.css?v=3">
 </head>
 """ + typo(h)
 
@@ -101,7 +101,7 @@ def carte(m, a="", niveau="h3"):
 
 def accueil():
     cols = [("seconde", "Seconde"), ("jour", "Jour"), ("date", "Date"), ("autre", "Autre indication"), ("mouvement", "Mouvement")]
-    cols += [c for c in TECH + [("prix", "Prix")] if any(m[c[0]] for m in M)]
+    cols += [c for c in [("etancheite", "Étanchéité"), ("prix", "Prix")] if any(m[c[0]] for m in M)]
     tetes = "".join(f'<th scope="col">{t}</th>' for _, t in cols)
     corps_t = "".join(f"""<tr><th scope="row"><a href="montres/{m['ref'].lower()}.html"><img src="assets/montres/{m['ref'].lower()}-cadran.webp" alt="" width="374" height="374" loading="lazy"><span><b>{m['nom']}</b><small>{m['ref']}</small></span></a></th>""" + "".join(f"<td>{escape(m[c]) if m[c] else '<span class=non>Non</span>'}</td>" for c, _ in cols) + "</tr>" for m in M)
     commun = "".join(f"<li><b>{t}</b>{v}</li>" for t, v in COMMUN)
@@ -125,7 +125,7 @@ def accueil():
 
 <section class="bloc clair" id="comparer">
   <div class="wrap">
-    <div class="tete reveal"><h2>Ce qui les distingue</h2><p>Même cadran blanc, même bracelet. Les indications et le mouvement changent.</p></div>
+    <div class="tete reveal"><h2>Ce qui les distingue</h2><p>Même cadran blanc, même bracelet. Les indications et le mouvement changent. Sept modèles partagent un boîtier en acier de 40,5 mm ; celui du second fuseau horaire est encore à l'étude.</p></div>
     <div class="tableau reveal" tabindex="0" role="region" aria-label="Comparatif des huit montres">
       <table><thead><tr><th scope="col">Montre</th>{tetes}</tr></thead><tbody>{corps_t}</tbody></table>
     </div>
@@ -172,7 +172,12 @@ def fiche(m):
 """ if hd else ""
     specs = [(t, m[c]) for c, t in INDIC if m[c]] + COMMUN + [(t, m[c]) for c, t in TECH if m[c]]
     dl = "".join(f"<div><dt>{t}</dt><dd>{escape(v)}</dd></div>" for t, v in specs)
-    manque = "" if all(m[c] for c, _ in TECH) else '<p class="note">Les dimensions, les matières et l’étanchéité seront bientôt précisées.</p>'
+    if m["diametre"]:
+        descriptif = f"<p>Son cadran, dessiné par arnoe, porte la croix de Savoie à la place du « o ». Le boîtier rond en acier inoxydable poli mesure {m['diametre']} de diamètre et {m['epaisseur']} d'épaisseur, sous un verre minéral trempé. Le bracelet en cuir véritable, façon crocodile, se ferme par une boucle déployante.</p>"
+        manque = '<p class="note">Caractéristiques prévues, à confirmer sur le prototype. L’étanchéité et la garantie seront précisées ensuite.</p>'
+    else:
+        descriptif = "<p>Son cadran, dessiné par arnoe, porte la croix de Savoie à la place du « o ».</p>"
+        manque = '<p class="note">Le boîtier de ce modèle est encore à l’étude : ses dimensions, ses matières et son étanchéité seront précisées ensuite.</p>'
     autres = "\n".join(carte(M[(M.index(m) + n) % len(M)], a) for n in (1, 2, 3))
     return page(f'{m["ref"]}, {m["nom"].lower()} : montre arnoe', f'Montre arnoe {m["ref"]}. {m["resume"]}', f"""<section class="fiche">
   <div class="wrap">
@@ -188,7 +193,7 @@ def fiche(m):
       <div class="infos">
         <h1>{m['nom']}</h1>
         <p class="ref">Référence {m['ref']}</p>
-        <p class="texte">{m['texte']}</p>
+        <div class="texte"><p>{m['texte']}</p>{descriptif}</div>
         <p class="prix">{prix(m)}</p>
         <a class="btn btn-primary" href="mailto:{MAIL}?subject=Montre%20arnoe%20{m['ref']}">Demander des informations</a>
         <dl>{dl}</dl>
@@ -204,7 +209,7 @@ def fiche(m):
 {autres}
     </div>
   </div>
-</section>""", a, f'<script src="{a}assets/js/tour.js?v=2"></script>\n')
+</section>""", a, f'<script src="{a}assets/js/tour.js?v=3"></script>\n')
 
 
 def ecrire(chemin, contenu):

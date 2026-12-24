@@ -21,7 +21,7 @@ h1,h2{font-weight:800;letter-spacing:-.025em;text-wrap:balance}
 .bloc{padding:112px 0}
 .clair{background:var(--ar-blanc);border-block:1px solid var(--ar-border)}
 .tete{margin-bottom:48px}
-.tete p{margin-top:12px;font-size:18px;color:var(--ar-granit)}
+.tete p{max-width:42em;margin-top:12px;font-size:18px;color:var(--ar-granit)}
 
 /* --- Cartes montres --- */
 .cartes{display:grid;grid-template-columns:repeat(4,1fr);gap:56px 28px}
@@ -90,6 +90,7 @@ h1,h2{font-weight:800;letter-spacing:-.025em;text-wrap:balance}
 .infos h1{font-size:clamp(2.25rem,3.8vw,3.25rem);line-height:1.04}
 .infos .ref{margin-top:10px;color:var(--ar-granit)}
 .infos .texte{margin-top:24px;font-size:18px}
+.infos .texte p+p{margin-top:14px;font-size:16px;color:var(--ar-granit)}
 .infos .prix{margin:28px 0 16px;font-size:20px;font-weight:600;color:var(--ar-encre)}
 .infos dl{margin-top:40px}
 .infos dl div{display:grid;grid-template-columns:8.5em 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--ar-border);font-size:15px}
