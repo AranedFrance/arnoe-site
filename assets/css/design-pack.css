@@ -36,6 +36,7 @@
 .logo-tile .stage{height:200px;display:flex;align-items:center;justify-content:center;padding:36px}
 .logo-tile .stage img{max-height:100%;max-width:85%}
 .logo-tile .stage.dark{background:var(--ar-encre)}
+.logo-tile .stage.blue{background:var(--ar-bleu)}
 .logo-tile .stage.paper{background:var(--ar-neige)}
 .logo-tile .meta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-top:1px solid var(--ar-border)}
 .logo-tile .meta b{font:700 14px var(--ar-font-text);color:var(--ar-encre)}
@@ -64,12 +65,12 @@
 .swatch.copied .copy{background:var(--ar-encre);color:#fff}
 .swatch .meta{padding:12px 18px 16px;font-size:12.5px;line-height:1.7;color:var(--ar-granit)}
 .swatch .meta code{font:600 13px ui-monospace,Consolas,monospace;color:var(--ar-encre)}
-.swatches.small{grid-template-columns:repeat(6,1fr);margin-top:16px}
+.swatches.small{grid-template-columns:repeat(4,1fr);margin-top:16px}
 .swatches.small .chip{height:84px}
 .ratio{display:flex;height:60px;border-radius:var(--ar-radius-m);overflow:hidden;margin-top:28px}
 .ratio div{display:flex;align-items:flex-end;padding:10px 12px;font:700 12px var(--ar-font-text);color:#fff;flex-basis:0;transform-origin:0 50%;transform:scaleX(0);transition:transform 900ms var(--ar-ease)}
 .ratio.in div{transform:none}
-.ratio div:nth-child(2){transition-delay:120ms}.ratio div:nth-child(3){transition-delay:240ms}.ratio div:nth-child(4){transition-delay:360ms}
+.ratio div:nth-child(2){transition-delay:120ms}.ratio div:nth-child(3){transition-delay:240ms}.ratio div:nth-child(4){transition-delay:360ms}.ratio div:nth-child(5){transition-delay:480ms}
 .ratio-legend{font-size:13px;color:var(--ar-granit);margin-top:10px}
 
 /* --- 04 Typographie --- */
@@ -105,7 +106,7 @@
   .dp-hero .wrap,.concept,.motion,.fonts,.rules{grid-template-columns:1fr}
   .logos{grid-template-columns:1fr 1fr}
   .swatches{grid-template-columns:repeat(2,1fr)}
-  .swatches.small{grid-template-columns:repeat(3,1fr)}
+  .swatches.small{grid-template-columns:repeat(4,1fr)}
 }
 @media (max-width:640px){
   .dp-section{padding:80px 0}
@@ -252,9 +253,9 @@ button.zoomable:focus-visible{outline:3px solid var(--ar-lac);outline-offset:4px
 @media (prefers-reduced-motion:reduce){.replay{display:none}}
 
 /* --- Ajustements arnoe : logo très allongé, tampons sur petit écran --- */
-.header .brand img{height:28px}
-.header.scrolled .brand img{height:24px}
-.footer .brand img{height:32px}
+.header .brand img{height:47px}
+.header.scrolled .brand img{height:42px}
+.footer .brand img{height:54px}
 .mail,.cards,.stamps{position:relative}
 @media (max-width:640px){
   .stamps{gap:20px}

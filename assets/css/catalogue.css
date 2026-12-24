@@ -1,9 +1,9 @@
 /* ==========================================================
    ARNOE — Catalogue (accueil et pages des montres)
    ========================================================== */
-.header .brand img{height:28px}
-.header.scrolled .brand img{height:24px}
-.footer .brand img{height:32px}
+.header .brand img{height:47px}
+.header.scrolled .brand img{height:42px}
+.footer .brand img{height:54px}
 .footer .ft{font:600 14px var(--ar-font-text);letter-spacing:0;color:#fff;margin-bottom:16px}
 h1,h2{font-weight:800;letter-spacing:-.025em;text-wrap:balance}
 .bloc h2{font-size:clamp(2rem,3.6vw,2.875rem)}
