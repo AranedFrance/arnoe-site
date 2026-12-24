@@ -1,0 +1,74 @@
+/* ==========================================================
+   ARNOE — Design tokens v1.0
+   Polices : Rokkitt (titres) + Inter (texte et chiffres), licence OFL
+   ========================================================== */
+:root {
+  /* --- Couleurs de marque --- */
+  --ar-encre:         #16181D; /* primaire : titres, fonds forts (couleur du logo) */
+  --ar-rouge:         #D2122E; /* accent rare : la Savoie (couleur du logo) */
+  --ar-rouge-profond: #A80E24; /* petits textes rouges sur fond clair */
+  --ar-glacier:       #8FB4CC; /* secondaire : texte sur encre, data-viz */
+  --ar-lac:           #2B5F7E; /* liens, éléments interactifs */
+
+  /* --- Neutres --- */
+  --ar-blanc:  #FFFFFF;
+  --ar-neige:  #F7F8F9; /* fond principal */
+  --ar-brume:  #DFE2E6; /* séparateurs, bordures */
+  --ar-granit: #5C636E; /* texte secondaire */
+  --ar-texte:  #16181D;
+
+  /* --- Teintes --- */
+  --ar-encre-90: #2A2E36;
+  --ar-encre-10: #ECEDEF;
+  --ar-rouge-10: #FBE9EC;
+  --ar-glacier-10: #E6EFF5;
+
+  /* --- Rôles sémantiques --- */
+  --ar-bg:       var(--ar-neige);
+  --ar-surface:  var(--ar-blanc);
+  --ar-fg:       var(--ar-texte);
+  --ar-fg-muted: var(--ar-granit);
+  --ar-border:   var(--ar-brume);
+  --ar-primary:  var(--ar-encre);
+  --ar-link:     var(--ar-lac);
+  --ar-accent:   var(--ar-rouge);
+  --ar-danger:   #B45309; /* alerte : orange, pour ne pas se confondre avec le rouge de marque */
+
+  /* --- Data-viz (ordre des séries) --- */
+  --ar-chart-1: #16181D;
+  --ar-chart-2: #D2122E;
+  --ar-chart-3: #8FB4CC;
+  --ar-chart-4: #2B5F7E;
+  --ar-chart-5: #5C636E;
+
+  /* --- Typographie --- */
+  --ar-font-display: "Rokkitt", Rockwell, Georgia, serif;
+  --ar-font-text:    "Inter", "Segoe UI", system-ui, sans-serif;
+  --ar-fs-display: clamp(3rem, 5.4vw, 4.5rem); /* 72 */
+  --ar-fs-h1: 2.875rem;  /* 46 */
+  --ar-fs-h2: 2.125rem;  /* 34 */
+  --ar-fs-h3: 1.5rem;    /* 24 */
+  --ar-fs-body: 1rem;    /* 16 */
+  --ar-fs-small: 0.875rem; /* 14 */
+  --ar-fs-overline: 0.75rem; /* 12, majuscules, +18 % */
+  --ar-lh-tight: 1.15;
+  --ar-lh-body: 1.6;
+
+  /* --- Espacements (base 4) --- */
+  --ar-space-1: 4px;  --ar-space-2: 8px;  --ar-space-3: 12px; --ar-space-4: 16px;
+  --ar-space-6: 24px; --ar-space-8: 32px; --ar-space-12: 48px; --ar-space-16: 64px; --ar-space-24: 96px;
+
+  /* --- Rayons & ombres --- */
+  --ar-radius-s: 6px;
+  --ar-radius-m: 12px;
+  --ar-radius-l: 20px;
+  --ar-radius-pill: 999px;
+  --ar-shadow-1: 0 1px 2px rgba(22,24,29,.06), 0 2px 8px rgba(22,24,29,.06);
+  --ar-shadow-2: 0 8px 28px rgba(22,24,29,.12);
+
+  /* --- Mouvement --- */
+  --ar-ease: cubic-bezier(.2,.7,.2,1);
+  --ar-dur-fast: 160ms;
+  --ar-dur-base: 280ms;
+  --ar-dur-slow: 600ms;
+}
