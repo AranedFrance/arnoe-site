@@ -36,11 +36,13 @@ def prix(m):
     return escape(m["prix"]) if m["prix"] else "Prix à venir"
 
 
-def page(titre, desc, corps, base="", script=""):
+def page(titre, desc, corps, base="", script="", annexe=False):
     a = "" if base == "" else base
     accueil = a + "index.html"
-    nav = "".join(f'<a href="{"" if not base else accueil}#{i}">{t}</a>' for i, t in
+    ancre = accueil if base or annexe else ""
+    nav = "".join(f'<a href="{ancre}#{i}">{t}</a>' for i, t in
                   [("gamme", "La gamme"), ("comparer", "Comparer"), ("savoie", "La Savoie")])
+    nav += f'<a href="{a}variations.html"{" aria-current=page" if annexe else ""}>Les couleurs</a>'
     liens = "".join(f'<li><a href="{a}montres/{m["ref"].lower()}.html">{m["ref"]}</a></li>' for m in M)
     h = f"""<body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -48,7 +50,7 @@ def page(titre, desc, corps, base="", script=""):
   <div class="wrap">
     <a class="brand" href="{accueil}" aria-label="arnoe, accueil"><img src="{a}assets/img/logo-savoie-couleur.svg" alt="arnoe, assemblé en Savoie" width="170" height="47"></a>
     <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
-    <nav class="nav" id="nav" aria-label="Navigation principale">{nav}<a class="btn btn-primary" href="{"" if not base else accueil}#contact">Nous écrire</a></nav>
+    <nav class="nav" id="nav" aria-label="Navigation principale">{nav}<a class="btn btn-primary" href="{ancre}#contact">Nous écrire</a></nav>
   </div>
 </header>
 <main id="contenu">
@@ -65,8 +67,8 @@ def page(titre, desc, corps, base="", script=""):
     <div class="bottom"><span>© <span id="year">2026</span> arnoe</span><span>Visuels de présentation, non contractuels.</span></div>
   </div>
 </footer>
-<script src="{a}assets/js/main.js?v=9"></script>
-<script src="{a}assets/js/cadran.js?v=9"></script>
+<script src="{a}assets/js/main.js?v=10"></script>
+<script src="{a}assets/js/cadran.js?v=10"></script>
 {script}</body>
 </html>
 """
@@ -80,9 +82,9 @@ def page(titre, desc, corps, base="", script=""):
 <meta name="theme-color" content="#12315F">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="{a}assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{a}assets/css/tokens.css?v=9">
-<link rel="stylesheet" href="{a}assets/css/style.css?v=9">
-<link rel="stylesheet" href="{a}assets/css/catalogue.css?v=9">
+<link rel="stylesheet" href="{a}assets/css/tokens.css?v=10">
+<link rel="stylesheet" href="{a}assets/css/style.css?v=10">
+<link rel="stylesheet" href="{a}assets/css/catalogue.css?v=10">
 </head>
 """ + typo(h)
 
@@ -219,7 +221,21 @@ def fiche(m):
 {autres}
     </div>
   </div>
-</section>""", a, f'<script src="{a}assets/js/tour.js?v=9"></script>\n')
+</section>""", a, f'<script src="{a}assets/js/tour.js?v=10"></script>\n')
+
+
+def variations():
+    """Une ligne par dossier du Drive ; les montres sont dans l'ordre de la gamme, donc alignées d'une ligne à l'autre."""
+    lignes = ""
+    for n, v in enumerate(D["variations"]):
+        photos = "".join(f'''<li><a href="assets/variations/{r.lower()}.webp" data-modele="{i}" data-serie="{v['titre']}"><img src="assets/variations/{r.lower()}-400.webp" alt="{m['nom']}, {v['titre'].lower()}" width="400" height="500"{" loading=lazy" if n else ""}><b>{m['nom']}</b><small>{r}</small></a></li>''' for i, (r, m) in enumerate(zip(v["refs"], M, strict=True)))
+        lignes += f"""<section class="serie" aria-labelledby="serie-{n}">
+  <div class="titre"><h2 id="serie-{n}">{v['titre']}</h2><p>{v['texte']}</p></div>
+  <ul class="ligne" tabindex="0" aria-labelledby="serie-{n}">{photos}</ul>
+</section>
+"""
+    return page("Les couleurs de cadran : montres arnoe", "Les variations de couleur du cadran arnoe, sur les huit montres de la gamme.", f"""<section class="entete"><h1>Les couleurs de cadran</h1><p>Une ligne par couleur, les huit montres dans le même ordre. Touchez une montre pour comparer ses couleurs en grand.</p></section>
+{lignes}<dialog class="compare" aria-labelledby="compare-titre"><div class="haut"><h2 id="compare-titre"></h2><button type="button" class="btn btn-primary" data-fermer>Fermer</button></div><div class="grandes"></div></dialog>""", "", '<script src="assets/js/variations.js?v=10"></script>\n', annexe=True)
 
 
 def ecrire(chemin, contenu):
@@ -230,5 +246,6 @@ def ecrire(chemin, contenu):
 
 
 ecrire("index.html", accueil())
+ecrire("variations.html", variations())
 for m in M:
     ecrire(f"montres/{m['ref'].lower()}.html", fiche(m))

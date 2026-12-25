@@ -209,5 +209,37 @@
       ],
       "note_image": null
     }
+  ],
+  "variations": [
+    {
+      "dossier": "BB",
+      "titre": "Cadran blanc, chiffres bleus",
+      "texte": "Les chiffres et les index sont du même bleu que les aiguilles.",
+      "refs": [
+        "QBB-001",
+        "QDBB-001",
+        "QJDBB-001",
+        "QPSBB-001",
+        "QLBB-001",
+        "QJDLBB-001",
+        "QJD24BB-001",
+        "QGMTBB-001"
+      ]
+    },
+    {
+      "dossier": "BN",
+      "titre": "Cadran blanc, chiffres noirs",
+      "texte": "Les chiffres et les index passent au noir. Les aiguilles restent bleues.",
+      "refs": [
+        "QNB-001",
+        "QNNB-001",
+        "QJDNB-001",
+        "QPSNB-001",
+        "QLNB-001",
+        "QJDLNB-001",
+        "QJD24NB-001",
+        "QGMTNB-001"
+      ]
+    }
   ]
 }

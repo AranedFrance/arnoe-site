@@ -3,12 +3,15 @@
 Site statique, sans installation :
 
 - `index.html` : le catalogue des montres, avec une page par modèle dans `montres/` ;
+- `variations.html` : les couleurs de cadran, une ligne par dossier de `Gamme/Variations` ;
 - `design-pack.html` : l'identité arnoe (logo, couleurs, typographie, animation et supports).
 
 ## Mettre à jour le catalogue
 
 1. Modifier `outils/montres.json` : prix, diamètre, mouvement, e-mail de contact, etc.
-2. Lancer `python outils/construire.py`, qui réécrit `index.html` et `montres/`.
+2. Lancer `python outils/construire.py`, qui réécrit `index.html`, `variations.html` et `montres/`.
+
+Pour ajouter une couleur de cadran : ajouter une entrée à `variations` dans `outils/montres.json` (références dans l'ordre de la gamme), lancer `python outils/variations.py`, vérifier les images, puis `construire.py`.
 
 Une caractéristique laissée à `null` n'est pas affichée. Ne pas modifier les pages du catalogue à la main : elles seraient écrasées.
 

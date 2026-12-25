@@ -170,3 +170,38 @@ h1,h2{font-weight:800;letter-spacing:-.025em;text-wrap:balance}
   .savoie .t{padding:64px 20px}
   .details{gap:14px}
 }
+
+/* --- Couleurs de cadran : une ligne par série --- */
+.entete{padding:72px 32px 64px;background:var(--ar-bleu);color:#D5DFEE;text-align:center}
+.entete h1{font-size:clamp(2.5rem,4.6vw,4rem);line-height:1.04;color:#fff}
+.entete p{max-width:36em;margin:18px auto 0;font-size:18px}
+.serie{padding:56px max(32px,calc((100vw - 1760px)/2))}
+.serie+.serie{border-top:1px solid var(--ar-border)}
+.serie .titre{margin-bottom:24px}
+.serie h2{font-size:clamp(1.6rem,2.4vw,2.1rem)}
+.serie .titre p{margin-top:6px;color:var(--ar-granit)}
+.ligne{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px}
+.ligne a{display:block;color:inherit;text-decoration:none}
+.ligne img{display:block;width:100%;height:auto;border-radius:var(--ar-radius-s);margin-bottom:10px;transition:transform 260ms var(--ar-ease)}
+@media (hover:hover){.ligne a:hover img{transform:translateY(-5px)}}
+.ligne b{display:block;font:700 16px/1.25 var(--ar-font-display);color:var(--ar-encre)}
+.ligne small{font-size:13px;color:var(--ar-granit)}
+.compare{margin:auto;width:min(1080px,calc(100vw - 32px));max-width:none;max-height:calc(100vh - 32px);padding:24px;border:0;border-radius:var(--ar-radius-m);background:#fff;overflow:auto}
+.compare::backdrop{background:rgba(12,35,71,.82)}
+.compare .haut{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.compare h2{font-size:26px}
+.grandes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.grandes figure{margin:0}
+.grandes img{display:block;width:100%;height:auto;max-height:calc(100vh - 200px);object-fit:cover;border-radius:var(--ar-radius-s)}
+.grandes figcaption{margin-top:10px;font-size:15px;color:var(--ar-granit)}
+@media (max-width:1100px){
+  .ligne{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:clamp(150px,42vw,210px);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 32px;margin:0 -32px;padding:6px 32px 14px}
+  .ligne li{scroll-snap-align:start}
+}
+@media (max-width:640px){
+  .entete{padding:48px 20px 44px}
+  .serie{padding:44px 20px}
+  .ligne{margin:0 -20px;padding:6px 20px 14px;scroll-padding:0 20px}
+  .compare{padding:16px}
+  .grandes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
